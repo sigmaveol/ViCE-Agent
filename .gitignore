@@ -1,0 +1,111 @@
+# ============================================================
+# ViCE-Agent — .gitignore
+# Repo: https://github.com/sigmaveol/ViCE-Agent
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------- Testing & type checking ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+coverage.xml
+
+# ---------- Environment & secrets ----------
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.yaml
+credentials.json
+*.secret
+
+# ---------- Models & weights (nặng, tải qua script) ----------
+models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+
+# ---------- Data (raw + processed) ----------
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/README.md
+
+# ---------- Benchmark results thô (nặng, tái tạo được) ----------
+benchmarks/results/raw/*
+!benchmarks/results/raw/.gitkeep
+benchmarks/results/processed/*.parquet
+benchmarks/results/processed/*.arrow
+# Giữ lại CSV + JSON vì nhẹ và là bằng chứng khoa học
+!benchmarks/results/processed/*.csv
+!benchmarks/results/processed/*.json
+!benchmarks/results/processed/*.md
+
+# ---------- Notebooks ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+notebooks/**/output/
+
+# ---------- IDE & OS ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Logs & runs ----------
+*.log
+logs/
+runs/
+wandb/
+mlruns/
+
+# ---------- Thesis build artifacts ----------
+# (giữ source .tex, bỏ file build)
+thesis/bao_cao/*.aux
+thesis/bao_cao/*.bbl
+thesis/bao_cao/*.blg
+thesis/bao_cao/*.fdb_latexmk
+thesis/bao_cao/*.fls
+thesis/bao_cao/*.log
+thesis/bao_cao/*.out
+thesis/bao_cao/*.synctex.gz
+thesis/bao_cao/*.toc
+thesis/bao_cao/main.pdf
+
+# ---------- Misc ----------
+*.bak
+*.tmp
+.cache/
