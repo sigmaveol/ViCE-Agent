@@ -94,6 +94,7 @@ mlruns/
 
 # ---------- Thesis build artifacts ----------
 # (giữ source .tex, bỏ file build)
+thesis/
 thesis/bao_cao/*.aux
 thesis/bao_cao/*.bbl
 thesis/bao_cao/*.blg

@@ -115,6 +115,7 @@ include = [
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
+extend-exclude = ["notebooks/", "benchmarks/results/", "data/"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
