@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from typing import cast
 
 import structlog
 
@@ -21,7 +22,7 @@ def setup_logging(level: str | None = None, json_output: bool | None = None) -> 
     json_output = json_output if json_output is not None else os.getenv("VICE_LOG_JSON", "0") == "1"
 
     timestamper = structlog.processors.TimeStamper(fmt="iso")
-    shared_processors = [
+    shared_processors: list[structlog.types.Processor] = [
         structlog.contextvars.merge_contextvars,
         structlog.stdlib.add_log_level,
         structlog.stdlib.add_logger_name,
@@ -30,6 +31,7 @@ def setup_logging(level: str | None = None, json_output: bool | None = None) -> 
         structlog.processors.format_exc_info,
     ]
 
+    renderer: structlog.types.Processor
     if json_output:
         renderer = structlog.processors.JSONRenderer()
     else:
@@ -60,4 +62,4 @@ def setup_logging(level: str | None = None, json_output: bool | None = None) -> 
 
 def get_logger(name: str) -> structlog.stdlib.BoundLogger:
     """Lấy logger đã cấu hình."""
-    return structlog.get_logger(name)
+    return cast(structlog.stdlib.BoundLogger, structlog.get_logger(name))

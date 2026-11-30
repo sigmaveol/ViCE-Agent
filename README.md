@@ -122,13 +122,16 @@ pytest
 
 | Component | Status |
 | :--- | :--- |
-| Core agent loop | 🚧 In progress |
-| Entropy-based router | 🚧 In progress |
-| Edge (llama.cpp) adapter | 🚧 In progress |
-| Cloud provider adapters | 🚧 In progress |
+| Core agent loop (`AgentState`, `ReActLoop`) | ✅ Done |
+| Tool system & `CalculatorTool` | ✅ Done |
+| `LLMClient` interface & `MockLLM` | ✅ Done |
+| Structured logging (`structlog`) | ✅ Done |
+| Edge (`llama.cpp`) adapter | 🚧 In progress |
+| Cloud provider adapters | 📅 Planned |
+| Entropy-based router | 📅 Planned |
+| Vietnamese benchmark | 📅 Planned |
 | FastAPI middleware | 📅 Planned |
 | Distillation loop | 📅 Planned |
-| Vietnamese benchmark | 🚧 In progress |
 | Documentation | 🚧 In progress |
 
 Legend: ✅ Done · 🚧 In progress · 📅 Planned · ⏸️ Paused

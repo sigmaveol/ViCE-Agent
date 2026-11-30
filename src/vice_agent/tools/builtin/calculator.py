@@ -28,9 +28,9 @@ def _safe_eval(node: ast.AST) -> float:
     if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
         left = _safe_eval(node.left)
         right = _safe_eval(node.right)
-        return _OPS[type(node.op)](left, right)
+        return float(_OPS[type(node.op)](left, right))
     if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
-        return _OPS[type(node.op)](_safe_eval(node.operand))
+        return float(_OPS[type(node.op)](_safe_eval(node.operand)))
     raise ToolError(f"Biểu thức không hợp lệ: {ast.dump(node)}")
 
 

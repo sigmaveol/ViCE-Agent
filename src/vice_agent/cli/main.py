@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 
 from vice_agent import __author__, __version__
 from vice_agent.observability.log import setup_logging
@@ -57,7 +58,7 @@ def demo(
     console.print("[bold green]✓ Hoàn tất[/bold green]")
     console.print()
     for i, s in enumerate(state.steps, 1):
-        console.print(f"  {i}. [{s.step_type.value}] {s.content[:100]}")
+        console.print(f"  {i}. [dim]\\[{s.step_type.value}][/dim] {escape(s.content[:100])}")
     console.print()
     console.print("Final Answer:", state.final_answer, style="bold")
 
